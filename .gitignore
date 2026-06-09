@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & local config
+.env
+backend/.env
+web/.env
+*.pem
+
+# Node
+web/node_modules/
+web/dist/
+npm-debug.log*
+
+# Local data & uploads
+backend/data/
+backend/uploads/
+*.db
+*.sqlite3
+
+# ML artifacts (models are large — rebuild via scripts/run_lora_finetune.py)
+ml/artifacts/
+ml/data/datasets/*.jsonl
+ml/data/reports/*.json
+
+# Misc
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.swp
+
+# Nested / vendored (clone separately — see third_party/README.md)
+third_party/llama.cpp/
+
+# Accidental backend npm lockfile
+backend/package-lock.json

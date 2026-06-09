@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-notion-bg text-notion-text font-sans antialiased;
+}
+
+@keyframes loading-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes loading-indeterminate {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes loading-dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+.loading-bar-fill {
+  background: linear-gradient(90deg, #5e3eee 0%, #7c5cff 50%, #5e3eee 100%);
+  background-size: 200% 100%;
+  animation: loading-bar-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes loading-bar-pulse {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.loading-bar-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: loading-shimmer 1.2s linear infinite;
+}
+
+.loading-bar-indeterminate {
+  width: 40%;
+  background: linear-gradient(90deg, #5e3eee, #9b8afb);
+  animation: loading-indeterminate 1.4s ease-in-out infinite;
+}
+
+.loading-dots::after {
+  display: inline-block;
+  width: 1.25em;
+  text-align: left;
+  animation: loading-dots 1.4s steps(1, end) infinite;
+  content: '';
+}
+
+@layer components {
+  .interactive-btn {
+    @apply transition-all duration-200 ease-out;
+  }
+  .interactive-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(94, 62, 238, 0.12);
+  }
+  .interactive-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+  .interactive-card {
+    @apply transition-all duration-200 ease-out;
+  }
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  }
+  .interactive-module {
+    @apply transition-all duration-200 ease-out cursor-pointer;
+  }
+  .interactive-module:hover {
+    transform: scale(1.06);
+    filter: brightness(1.05);
+  }
+  .interactive-module:active {
+    transform: scale(0.98);
+  }
+}
+
+button:not(:disabled),
+select,
+input[type="submit"],
+input[type="button"],
+a.interactive {
+  @apply transition-all duration-200 ease-out;
+}
+button:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+a.interactive:hover {
+  transform: translateY(-1px);
+}
+button:not(:disabled):active,
+input[type="submit"]:not(:disabled):active {
+  transform: scale(0.98);
+}

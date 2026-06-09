@@ -1,0 +1,35 @@
+CS101 Introduction to Computer Science
+Professor: Dr. Smith
+Credits: 3
+
+Week 1: Introduction to Programming
+- Variables and data types
+- Basic input/output
+
+Week 2: Control Flow
+- If statements
+- Loops
+
+Week 3: Functions
+- Function definition
+- Parameters and return values
+
+Assignment 1: Hello World Program
+Assignment 2: Calculator Application
+
+Exam 1: Midterm - Week 6
+Final Exam: Week 12
+
+Topic: Object-Oriented Programming
+Topic: Data Structures
+
+Module 1: Foundations
+Lesson 1: Getting Started
+- Install Python
+- Run first script
+
+Lesson 2: Variables
+- Numbers and strings
+
+Module 2: Advanced Topics
+Lesson 1: Lists and Dictionaries

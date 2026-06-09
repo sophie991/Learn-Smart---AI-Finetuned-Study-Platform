@@ -1,0 +1,27 @@
+base_model: Qwen/Qwen2.5-7B-Instruct
+ollama_model_name: aistudy-quiz-lora
+min_samples_for_retrain: 200
+default_quiz_length: 10
+difficulty_ratios:
+  easy: 0.3
+  medium: 0.5
+  hard: 0.2
+question_types:
+  - mcq
+  - fill_blank
+training:
+  output_dir: ml/artifacts/lora_adapter
+  merged_dir: ml/artifacts/merged
+  gguf_dir: ml/artifacts/gguf
+  num_epochs: 2
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  max_seq_length: 4096
+  use_qlora: false
+evaluation:
+  judge_model: llama3.2
+paths:
+  dataset_dir: ml/data/datasets
+  reports_dir: ml/data/reports
+  feedback_export: ml/data/feedback_samples.jsonl
