@@ -26,7 +26,7 @@ An AI-powered learning management system with course management, AI tutoring, au
 ```
 React Web App (Vite + TypeScript)
         ↓
-FastAPI Backend (/api/*)
+FastAPI Backend (api)
         ↓
 SQLite / PostgreSQL
         ↓
